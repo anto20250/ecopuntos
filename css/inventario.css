@@ -1,0 +1,40 @@
+.inventario-container {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.inventario-card {
+  background: #ffffff;
+  width: calc(33.333% - 16px);
+  min-width: 240px;
+  padding: 28px;
+  border-radius: 24px;
+  text-align: left;
+  box-shadow: 0 20px 40px rgba(36, 67, 49, 0.08);
+  border: 1px solid rgba(36, 67, 49, 0.08);
+}
+
+.inventario-card h2 {
+  margin: 0 0 16px;
+  color: #1f2c34;
+  font-size: 1rem;
+}
+
+.inventario-card h3 {
+  font-size: 2.6rem;
+  margin: 0 0 10px;
+  color: #206140;
+}
+
+.inventario-card p {
+  margin: 0;
+  color: #667776;
+}
+
+@media (max-width: 900px) {
+  .inventario-card {
+    width: 100%;
+  }
+}

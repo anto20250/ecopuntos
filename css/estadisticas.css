@@ -1,0 +1,60 @@
+.estadisticas-cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.estadistica {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 24px;
+  width: min(320px, 100%);
+  text-align: left;
+  box-shadow: 0 20px 40px rgba(36, 67, 49, 0.08);
+  border: 1px solid rgba(36, 67, 49, 0.08);
+}
+
+.estadistica h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: #5f7466;
+}
+
+.estadistica h2 {
+  margin: 0;
+  font-size: 2.4rem;
+  color: #1f2c34;
+}
+
+.graficos {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.grafico-box {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 24px;
+  width: calc(50% - 12px);
+  box-shadow: 0 20px 40px rgba(36, 67, 49, 0.08);
+  border: 1px solid rgba(36, 67, 49, 0.08);
+}
+
+.grafico-box h2 {
+  margin: 0 0 18px;
+  color: #1f2c34;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .graficos,
+  .estadisticas-cards {
+    flex-direction: column;
+  }
+
+  .grafico-box {
+    width: 100%;
+  }
+}

@@ -1,0 +1,418 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg: #eff2f5;
+  --surface: #ffffff;
+  --surface-soft: #f7fafb;
+  --text: #1f2c34;
+  --muted: #6b7887;
+  --brand: #29b46d;
+  --brand-dark: #176241;
+  --border: rgba(36, 67, 49, 0.12);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* MENU */
+.sidebar {
+  position: fixed;
+  height: 100vh;
+  width: 280px;
+  background: #184f35;
+  color: #eef6ec;
+  padding: 32px 24px;
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h3 {
+  margin: 0 0 32px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ddecdf;
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(74, 191, 111, 0.18);
+  color: #ffffff;
+}
+
+/* CONTENIDO */
+.contenido {
+  margin-left: 320px;
+  padding: 32px 36px;
+}
+
+/* BARRA SUPERIOR */
+.topbar {
+  background: var(--surface);
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 50px rgba(36, 67, 49, 0.08);
+  margin-bottom: 28px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.topbar div {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* BIENVENIDA */
+.bienvenida {
+  padding: 0 0 16px;
+}
+
+.bienvenida h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bienvenida p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* TARJETAS */
+.tarjetas {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.tarjeta {
+  background: var(--surface);
+  padding: 28px;
+  width: calc(33.333% - 16px);
+  min-width: 240px;
+  border-radius: 28px;
+  text-align: left;
+  box-shadow: 0 24px 50px rgba(36, 67, 49, 0.08);
+  border: 1px solid var(--border);
+}
+
+.tarjeta h3 {
+  margin: 0 0 14px;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.tarjeta p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tarjeta h2 {
+  margin: 10px 0 0;
+  color: var(--brand-dark);
+}
+
+@media (max-width: 1100px) {
+  .tarjeta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    display: none;
+  }
+
+  .contenido {
+    margin-left: 0;
+    padding: 20px;
+  }
+}
+
+
+
+/* Variables de color basadas en tu paleta verde */
+:root {
+  --bg-sidebar: #1a1f1c;       /* Fondo oscuro mate */
+  --green-primary: #00aa4f;    /* Verde brillante para el estado activo */
+  --text-muted: #9ba39f;       /* Gris claro para los enlaces inactivos */
+  --text-white: #ffffff;
+}
+
+/* Contenedor Base (Colapsado por defecto) */
+.sidebar {
+  width: 70px;                 /* Ancho cuando está cerrado */
+  height: 100vh;
+  background-color: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 10px;
+  position: relative;
+  border-right: 2px solid var(--green-primary); /* Línea brillante a la derecha */
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Estado Expandido (Se activa con JS) */
+.sidebar.expanded {
+  width: 260px;                /* Ancho cuando está abierto */
+}
+
+/* Botón Hamburguesa */
+.menu-toggle {
+  background: none;
+  border: none;
+  color: var(--text-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-left: 14px;
+  margin-bottom: 30px;
+}
+
+/* Contenedor de enlaces */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+/* Enlaces del Menú */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: sans-serif;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+  white-space: nowrap;         /* Evita que el texto salte de línea al colapsar */
+}
+
+/* Estilo del Icono fijo */
+.sidebar-link .icon {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-width: 24px;             /* Evita que se deforme el contenedor del icono */
+}
+
+/* Estilo del Texto (Oculto por defecto en modo colapsado) */
+.sidebar-link .text {
+  margin-left: 15px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+/* Mostrar texto suavemente solo cuando la barra esté expandida */
+.sidebar.expanded .sidebar-link .text {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0.1s;      /* Pequeña espera para que termine de abrirse la barra */
+}
+
+/* Efecto Hover */
+.sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-white);
+}
+
+/* Elemento Activo (Resaltado en Verde Brillante) */
+.sidebar-link.active {
+  background-color: var(--green-primary);
+  color: var(--text-white);
+}
+
+/* Sección inferior para cerrar sesión */
+.sidebar-logout {
+  margin-top: auto;
+}
+.sidebar-logout:hover {
+  background-color: rgba(255, 77, 77, 0.1);
+  color: #ff4d4d;
+}
+
+
+/* ==========================================
+   NUEVO MENÚ LATERAL ESTILO OSCURO/VERDE 
+============================================= */
+:root {
+  --bg-sidebar: #2a332f;       /* Fondo oscuro mate */
+  --green-neon: #00aa4f;       /* Línea y resalte verde brillante */
+  --text-muted-sidebar: #9ba39f;/* Gris suave para links inactivos */
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 76px;                 /* Tamaño colapsado por defecto */
+  background: var(--bg-sidebar);
+  color: #ffffff;
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-right: 3px solid var(--green-neon); /* Línea brillante vertical derecha */
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+/* Estado Expandido */
+.sidebar.expanded {
+  width: 280px;                /* Tamaño abierto igual al que tenías antes */
+}
+
+/* Botón Hamburguesa */
+.menu-toggle {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-left: 10px;
+  margin-bottom: 24px;
+  padding: 0;
+}
+
+/* Título de la App */
+.sidebar h3 {
+  margin: 0 0 28px 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.sidebar.expanded h3 {
+  opacity: 1;
+}
+
+/* Contenedor Intermedio de Enlaces */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Enlaces del Menú */
+.sidebar a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 14px 16px;
+  border-radius: 14px;
+  color: var(--text-muted-sidebar);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Contenedores de Icono y Texto */
+.sidebar a .icon {
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+}
+
+.sidebar a .text {
+  margin-left: 16px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+/* Revelar los textos si la barra se expande */
+.sidebar.expanded a .text {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0.05s;
+}
+
+/* Hover y Activo en Verde */
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.sidebar a.active {
+  background: var(--green-neon);
+  color: #ffffff;
+}
+
+/* Link de Salida (Abajo) */
+.sidebar-logout {
+  margin-top: auto;
+}
+.sidebar-logout:hover {
+  background: rgba(255, 77, 77, 0.15) !important;
+  color: #ff4d4d !important;
+}
+
+/* AJUSTE DEL CONTENIDO PRINCIPAL */
+.contenido {
+  margin-left: 76px;           /* Se alinea con el menú colapsado */
+  padding: 32px 36px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Si tienes la etiqueta <body> con una clase que cambie el layout al abrir el menú */
+body:has(.sidebar.expanded) .contenido {
+  margin-left: 280px;          /* Se desplaza fluidamente al abrirse el menú */
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .sidebar {
+    transform: translateX(-100%); /* Esconde completamente en móviles */
+  }
+  .sidebar.expanded {
+    transform: translateX(0);
+    width: 260px;
+  }
+  .contenido {
+    margin-left: 0 !important;
+    padding: 20px;
+  }
+}
